@@ -1,0 +1,19 @@
+[Unit]
+Description=Restaurant SaaS Frontend (Next.js)
+After=network-online.target restaurant-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/restaurant-saas
+EnvironmentFile=/var/www/restaurant-saas/.env.production
+Environment=FRONTEND_HOST=127.0.0.1
+Environment=FRONTEND_PORT=3000
+ExecStart=/usr/bin/bash /var/www/restaurant-saas/deploy/server/start-frontend.sh
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

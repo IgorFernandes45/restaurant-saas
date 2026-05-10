@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { PrismaModule } from '../prisma/prisma.module';
+import { QrCodeModule } from '../qr-code/qr-code.module';
+import { TablesController } from './tables.controller';
+import { TablesService } from './tables.service';
+
+@Module({
+  imports: [PrismaModule, QrCodeModule],
+  controllers: [TablesController],
+  providers: [TablesService],
+  exports: [TablesService],
+})
+export class TablesModule {}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Restaurant SaaS Backend (NestJS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/restaurant-saas
+EnvironmentFile=/var/www/restaurant-saas/.env.production
+ExecStart=/usr/bin/bash /var/www/restaurant-saas/deploy/server/start-backend.sh
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

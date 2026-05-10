@@ -1,0 +1,24 @@
+{
+  "name": "restaurant-saas",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c yellow,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace apps/backend run start:dev",
+    "dev:frontend": "npm --workspace apps/frontend run dev",
+    "start:prod:backend": "npm --workspace apps/backend run start",
+    "start:prod:frontend": "npm --workspace apps/frontend run start -- -H 127.0.0.1 -p 3000",
+    "typecheck": "npm run typecheck -w apps/backend && npm run typecheck -w apps/frontend",
+    "build": "npm run build -w apps/backend && npm run build -w apps/frontend",
+    "deploy:prod": "bash deploy/server/deploy-production.sh",
+    "seed:danger": "bash deploy/server/seed-once.sh",
+    "lint": "npm run lint -w apps/backend && npm run lint -w apps/frontend",
+    "test": "npm run test -w apps/backend && npm run test -w apps/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

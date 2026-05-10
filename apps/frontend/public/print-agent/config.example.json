@@ -1,0 +1,10 @@
+{
+  "apiUrl": "https://seu-backend.com/api",
+  "restaurantSlug": "restaurante-demo",
+  "pairingCode": "123456",
+  "token": "",
+  "agentName": "PC-CAIXA-01",
+  "pollIntervalMs": 2500,
+  "claimLimit": 8
+}
+
